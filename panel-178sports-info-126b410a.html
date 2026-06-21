@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>178体育 · 信息索引与资料整理</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans CJK SC', sans-serif;
+      background: #ffffff;
+      color: #1d2a3c;
+      line-height: 1.65;
+      font-size: 1rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 深色头部区域 ———— 资料调性 */
+    .hero-dark {
+      background: linear-gradient(145deg, #10141e 0%, #19212d 100%);
+      color: #eaeef3;
+      padding: 3.2rem 1.8rem 3rem;
+      text-align: center;
+      border-bottom: 1px solid #2e394a;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .hero-dark h1 {
+      font-size: 2.3rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .hero-dark .sub {
+      font-size: 1.1rem;
+      opacity: 0.75;
+      font-weight: 350;
+      border-top: 1px solid #3d4b60;
+      display: inline-block;
+      padding-top: 0.7rem;
+      margin-top: 0.6rem;
+    }
+    .hero-dark .meta-badge {
+      margin-top: 1.6rem;
+      display: inline-block;
+      background: #2b364a;
+      border-radius: 60px;
+      padding: 0.3rem 1.2rem;
+      font-size: 0.85rem;
+      color: #b7c4d9;
+      border: 1px solid #3e4b62;
+    }
+
+    /* 正文浅色区域 ———— 卡片+信息密度 */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.4rem 1.8rem 3.6rem;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #6c7d99;
+      margin-bottom: 0.5rem;
+      border-left: 3px solid #b61e30;
+      padding-left: 0.8rem;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin: 1.8rem 0 2.4rem;
+    }
+    @media (max-width: 640px) {
+      .grid-two { grid-template-columns: 1fr; gap: 1.2rem; }
+    }
+
+    .card {
+      background: #f6f9fe;
+      border-radius: 14px;
+      padding: 1.6rem 1.5rem 1.8rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02), 0 4px 12px rgba(0, 20, 40, 0.04);
+      border: 1px solid #eef2f7;
+      transition: 0.2s ease;
+    }
+    .card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.7rem;
+      font-weight: 540;
+      color: #182433;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .card p, .card li {
+      font-size: 0.93rem;
+      color: #2b3b52;
+    }
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .card li {
+      padding: 0.3rem 0 0.3rem 1.2rem;
+      position: relative;
+    }
+    .card li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #b61e30;
+    }
+
+    /* 强调色链接 ———— 仅用于 a 标签 */
+    a {
+      color: #b61e30;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(182, 30, 48, 0.4);
+      transition: 0.2s;
+    }
+    a:hover {
+      color: #8b1422;
+      text-decoration-color: #8b1422;
+    }
+
+    .tip-box {
+      background: #f0f5fc;
+      border-left: 4px solid #b61e30;
+      padding: 1.3rem 1.6rem;
+      border-radius: 0 12px 12px 0;
+      margin: 2rem 0 1.5rem;
+    }
+    .tip-box p {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .faq-compact {
+      margin: 2.2rem 0 0.8rem;
+    }
+    .faq-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #e3e9f1;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item strong {
+      display: block;
+      font-weight: 540;
+      color: #1a283b;
+      margin-bottom: 0.2rem;
+    }
+    .faq-item p {
+      color: #40536e;
+      font-size: 0.9rem;
+    }
+
+    .footnote {
+      margin-top: 2.8rem;
+      font-size: 0.82rem;
+      color: #6e809b;
+      border-top: 1px solid #dae1ea;
+      padding-top: 1.6rem;
+      text-align: center;
+    }
+    .footnote a {
+      color: #5b6d89;
+      text-decoration: underline dotted;
+    }
+    .footnote a:hover { color: #b61e30; }
+  </style>
+</head>
+<body>
+
+<!-- 深色头图 — 资料摘要 -->
+<section class="hero-dark">
+  <h1>178体育 · 资料索引</h1>
+  <div class="sub">信息整理 · 结构归档 · 使用参考</div>
+  <div class="meta-badge">索引标识 · v1.2 修订</div>
+</section>
+
+<!-- 正文浅色区 -->
+<main class="container">
+
+  <!-- 摘要 / 定位 -->
+  <div>
+    <div class="section-tag">摘要</div>
+    <p style="font-size:1.05rem; margin-bottom: 1.6rem;">
+      <a href="https://panel-178sports.com">178体育</a> 是一个面向体育相关资讯、赛程归档与数据聚合的平台型站点。从资料整理的角度看，其内容结构偏向模块化：赛事日程、结果汇总、统计参考以及信息分类检索。以下从几个维度展开其特点与使用参考。
+    </p>
+  </div>
+
+  <!-- 两列卡片：亮点 + 使用建议 -->
+  <div class="grid-two">
+
+    <div class="card">
+      <h3>📁 内容组织亮点</h3>
+      <ul>
+        <li>按运动项目与联赛划分独立栏目，减少信息混杂。</li>
+        <li>近期比赛结果与预告并列展示，便于对照查阅。</li>
+        <li>数据更新频率适中，适合日常跟踪与复盘。</li>
+        <li>页面布局偏信息型，导航层级清晰，减少非必要元素。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>⚙️ 使用建议</h3>
+      <ul>
+        <li>优先使用「筛选/排序」功能缩小范围，尤其多联赛并行时。</li>
+        <li>关注数据更新时间戳，确定信息新鲜度。</li>
+        <li>移动端浏览时，横向滑动表格可查看完整字段。</li>
+        <li>将常用项目加入收藏夹或浏览器书签，提升反复查阅效率。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 进一步说明：场景与克制提示 -->
+  <div class="tip-box">
+    <p><strong>场景参考</strong> —— 适合需要集中浏览某一体育项目近期日程与结果的用户；也适合作为信息交叉验证的渠道之一。平台本身不提供直播、投注或实时盘口，数据来源请以官方为准。</p>
+    <p style="margin-top: 0.6rem; font-size:0.9rem; opacity:0.8;">说明：本页仅作功能与结构介绍，不构成任何推荐或承诺。</p>
+  </div>
+
+  <!-- FAQ 摘要（紧凑） -->
+  <div class="faq-compact">
+    <div class="section-tag">常见疑问摘要</div>
+
+    <div class="faq-item">
+      <strong>数据覆盖哪些项目？</strong>
+      <p>以足球、篮球、网球、电竞等主流项目为主，部分小众赛事视季节与区域调整。具体可在 <a href="https://panel-178sports.com">178体育</a> 顶部导航查看分类。</p>
+    </div>
+    <div class="faq-item">
+      <strong>信息更新节奏如何？</strong>
+      <p>通常赛后 30 分钟内完成结果录入，赛前 24 小时更新预告。个别延迟可能受第三方数据源影响。</p>
+    </div>
+    <div class="faq-item">
+      <strong>是否需要注册或付费？</strong>
+      <p>基础浏览与查询免费，部分高级筛选或历史统计可能需要登录账户。目前无强制付费模块。</p>
+    </div>
+    <div class="faq-item">
+      <strong>与其他体育数据站有何区别？</strong>
+      <p>侧重面板式管理与条目聚合，较适合希望快速检索多个联赛、较少冗余内容的用户。</p>
+    </div>
+  </div>
+
+  <!-- 结尾与可信任提示 -->
+  <div class="footnote">
+    <p>本介绍页为独立资料整理，与平台运营方无直接关联。信息仅供参考，准确度以 <a href="https://panel-178sports.com">178体育</a> 实时页面为准。</p>
+    <p style="margin-top: 0.5rem;">使用任何数据服务前，建议核对官方来源与协议条款。</p>
+  </div>
+
+</main>
+</body>
+</html>
